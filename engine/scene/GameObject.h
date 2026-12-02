@@ -1,4 +1,4 @@
-﻿/// <file>GameObject.h</file>
+/// <file>GameObject.h</file>
 /// <summary>
 /// ゲームオブジェクトクラスの定義。
 /// </summary>
@@ -17,7 +17,7 @@
 #include "../core/math/Transform.h"
 #include "../renderer/3d/Model.h"
 #include "../rhi/RHIShader.h"
-#include "module/Module.h"
+#include "Module.h"
 
 namespace yamaneko_engine {
 	class GameObject {
