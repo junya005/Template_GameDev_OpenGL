@@ -1,4 +1,4 @@
-﻿/// <file>MeshRenderModule.h</file>
+/// <file>MeshRenderModule.h</file>
 /// <summary>
 /// メッシュレンダリングモジュールクラスの宣言。
 /// </summary>
@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include "scene/module/Module.h"
+#include "scene/Module.h"
 
 namespace yamaneko_engine {
 	class MeshRenderModule : public Module {

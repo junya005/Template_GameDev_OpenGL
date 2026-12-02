@@ -1,4 +1,4 @@
-﻿/// <file>Camera.h</file>
+/// <file>Camera.h</file>
 /// <summary>
 /// カメラモジュールクラスの宣言。
 /// </summary>
@@ -11,7 +11,7 @@
 #pragma once
 
 #include <memory>
-#include "Module.h"
+#include "scene/Module.h"
 #include "core/math/ViewInfo.h"
 
 namespace yamaneko_engine {
