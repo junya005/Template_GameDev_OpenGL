@@ -41,18 +41,16 @@ add_library(yamaneko_engine STATIC
 	scene/Scene.h
 	scene/SceneManager.h scene/SceneManager.cpp
 	scene/GameObject.h  
-	scene/Module.h  scene/Module.cpp
+	scene/module/Module.h  scene/module/Module.cpp
+	scene/module/sub/SubModule.h scene/module/sub/SubModule.cpp
 	scene/module/Camera.h
 	scene/Collision.h
-
-	# ai
-	ai/bt/BehaviorTree.h ai/bt/BTBlackBoard.h
 
 	# エントリーポイント
 	main/Application.h main/Application.cpp
 	main/EntryPoint.h
 	Engine.h
-)
+ "ai/bt/BehaviorTree.h" "ai/bt/BTBlackBoard.h")
 
 # ライブラリ側も C++23 を明示
 target_compile_features(yamaneko_engine PUBLIC cxx_std_23)
