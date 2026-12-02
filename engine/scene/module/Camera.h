@@ -1,17 +1,18 @@
-/// <file>Camera.h</file>
+﻿/// <file>Camera.h</file>
 /// <summary>
 /// カメラモジュールクラスの宣言。
 /// </summary>
 /// <remarks>
 /// Copyright (c) 2026 junya005
 ///
+/// This software is released under the MIT License.
 /// https://github.com/junya005/yamaneko-engine
 /// </remarks>
 
 #pragma once
 
 #include <memory>
-#include "scene/Module.h"
+#include "Module.h"
 #include "core/math/ViewInfo.h"
 
 namespace yamaneko_engine {

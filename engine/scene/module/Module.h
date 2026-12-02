@@ -1,10 +1,11 @@
-/// <file>Module.h</file>
+﻿/// <file>Module.h</file>
 /// <summary>
 /// モジュールクラスの宣言。
 /// </summary>
 /// <remarks>
 /// Copyright (c) 2026 junya005
 ///
+/// This software is released under the MIT License.
 /// https://github.com/junya005/yamaneko-engine
 /// </remarks>
 
@@ -13,6 +14,7 @@
 
 #include <vector>
 #include <memory>
+#include "sub/SubModule.h"
 
 namespace yamaneko_engine {
 	class GameObject;
@@ -29,13 +31,13 @@ namespace yamaneko_engine {
 		void SetOwner(GameObject* owner) { owner_ = owner; }
 
 		template<typename T, typename... Args>
-		T* AddChildModule(Args&&... args) {
-			auto child = std::make_unique<T>(std::forward<Args>(args)...);
-			T* child_ptr = child.get();
-			child_ptr->SetParentModule(this);
-			children_.push_back(std::move(child));
-			child_ptr->Initialize();
-			return child_ptr;
+		T* AddSubModule(Args&&... args) {
+			auto sub_module = std::make_unique<T>(std::forward<Args>(args)...);
+			T* sub_module_ptr = sub_module.get();
+			sub_module_ptr->SetParentModule(this);
+			sub_modules_.push_back(std::move(sub_module));
+			sub_module_ptr->Initialize();
+			return sub_module_ptr;
 		}
 
 		/// <summary>
@@ -44,10 +46,10 @@ namespace yamaneko_engine {
 		/// <typeparam name="T">取得したいサブモジュールの型です。</typeparam>
 		/// <returns>指定した型に一致する最初のサブモジュールへのポインタを返します。見つからない場合は nullptr を返します。</returns>
 		template<typename T>
-		T* GetChildModule() {
-			for (auto& child : children_) {
-				if (T* casted_child = dynamic_cast<T*>(child.get())) {
-					return casted_child;
+		T* GetSubModule() {
+			for (auto& sub_module : sub_modules_) {
+				if (T* casted_sub_module = dynamic_cast<T*>(sub_module.get())) {
+					return casted_sub_module;
 				}
 			}
 			return nullptr;
@@ -65,6 +67,6 @@ namespace yamaneko_engine {
 	private:
 		bool is_active_ = true;
 		GameObject* owner_ = nullptr;
-		std::vector<std::unique_ptr<Module>> children_;
+		std::vector<std::unique_ptr<SubModule>> sub_modules_;
 	};
 }
