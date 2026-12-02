@@ -1,17 +1,16 @@
-﻿/// <file>MeshRenderModule.h</file>
+/// <file>MeshRenderModule.h</file>
 /// <summary>
 /// メッシュレンダリングモジュールクラスの宣言。
 /// </summary>
 /// <remarks>
 /// Copyright (c) 2026 junya005
 ///
-/// This software is released under the MIT License.
 /// https://github.com/junya005/yamaneko-engine
 /// </remarks>
 
 #pragma once
 
-#include "scene/module/Module.h"
+#include "scene/Module.h"
 
 namespace yamaneko_engine {
 	class MeshRenderModule : public Module {

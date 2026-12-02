@@ -1,17 +1,16 @@
-﻿/// <file>Module.cpp</file>
+/// <file>Module.cpp</file>
 /// <summary>
 /// モジュールクラスの実装。
 /// </summary>
 /// <remarks>
 /// Copyright (c) 2026 junya005
 ///
-/// This software is released under the MIT License.
 /// https://github.com/junya005/yamaneko-engine
 /// </remarks>
 
 
 #include "Module.h"
-#include "../GameObject.h"
+#include "GameObject.h"
 
 namespace yamaneko_engine {
 	void Module::Initialize() {
@@ -21,9 +20,9 @@ namespace yamaneko_engine {
 	void Module::Update(float delta_time) {
 		if (!is_active_) return;
 		OnUpdate(delta_time);
-		for (auto& sub_module : sub_modules_) {
-			if (sub_module) {
-				sub_module->Update(delta_time);
+		for (auto& child : children_) {
+			if (child) {
+				child->Update(delta_time);
 			}
 		}
 	}
@@ -31,9 +30,9 @@ namespace yamaneko_engine {
 	void Module::Render() {
 		if (!is_active_) return;
 		OnRender();
-		for (auto& sub_module : sub_modules_) {
-			if (sub_module) {
-				sub_module->Render();
+		for (auto& child : children_) {
+			if (child) {
+				child->Render();
 			}
 		}
 	}
